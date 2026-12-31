@@ -1,0 +1,59 @@
+type Box(blank: Blank, glue: Region, corner: Point)
+
+shell(w: Length, h: Length, d: Length, t: Length, gap: Length, adhesive: Length): Box =
+  flange = 8mm
+  tongue = 10mm
+  flap = 10mm
+  inset = 1mm
+  loose = t + gap
+  backH = h - (t + adhesive)
+  coverD = d - loose
+  deckW = w - 2 * loose
+  wingF = 1mm
+  wingB = 1mm + loose
+  wingD = d - wingF - wingB
+  bottom = -d - backH - flange
+  require deckW > 0mm and wingD > 0mm, "Insufficient room for the flaps"
+
+  faces = [
+    panel("front", 0mm, 0mm, w, h)
+    panel("floor", loose, -d, deckW, d)
+    panel("back", 0mm, -d - backH, w, backH)
+    panel("tab", 2mm, bottom, w - 4mm, flange)
+    panel("top", loose, h, deckW, d)
+    panel("left", -coverD, 0mm, coverD, h)
+    panel("right", w, 0mm, coverD, h)
+    panel("tuckL", -coverD - tongue, inset, tongue, h - 2 * inset)
+    panel("tuckR", w + coverD, inset, tongue, h - 2 * inset)
+    panel("footL", loose - flap, -d + wingB, flap, wingD)
+    panel("footR", w - loose, -d + wingB, flap, wingD)
+    panel("earL", loose - flap, h + wingF, flap, wingD)
+    panel("earR", w - loose, h + wingF, flap, wingD)
+  ]
+  joins = [
+    crease("front", "floor")
+    crease("floor", "back")
+    crease("back", "tab")
+    crease("front", "top")
+    crease("front", "left")
+    crease("front", "right")
+    crease("left", "tuckL")
+    crease("right", "tuckR")
+    crease("floor", "footL")
+    crease("floor", "footR")
+    crease("top", "earL")
+    crease("top", "earR")
+  ]
+  b = develop(faces, joins, thickness = t, radius = 0.30mm)
+  anchor = locate(face(b, "tab"), point(4mm, bottom + 1mm))
+  glue = rect(anchor, size(w - 8mm, flange - 3mm))
+  corner = point(loose - flap / 2, h + wingF + wingD / 2)
+  Box(b, glue, corner)
+
+perforation(back: Face, w: Length, d: Length): Path =
+  a = locate(back, point(w - 10mm, -d - 5mm))
+  b = locate(back, point(w - 18mm, -d - 5mm))
+  c = locate(back, point(w - 24mm, -d - 5mm))
+  e = locate(back, point(w - 24mm, -d - 17mm))
+  f = locate(back, point(w - 18mm, -d - 17mm))
+  path(a, [line(b), cubic(c, e, f)])

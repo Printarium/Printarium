@@ -1,0 +1,23 @@
+import saddle
+
+input creep: Length = 0.10mm
+
+pages = art.pages("inside.typ")
+require len(pages) > 0, "Empty document"
+panel = pages[0].size
+
+title = art.typst("title.typ", params = [param("name", "FIELD NOTES")], size = size(120mm, 24mm))
+seal = disk(point(panel.w + 74mm, 92mm), 22mm)
+jacket = part(
+  bifold(panel)
+  front = [
+    at(title.layer, point(panel.w + 14mm, 142mm))
+    fill(seal, color.black())
+  ]
+  reverse = [fill(disk(point(35mm, 30mm), 6mm), color.black())]
+  marks = [mask("varnish", seal)]
+)
+
+emit reader = pages
+emit sheets = saddle.bind(pages, creep)
+emit cover = [jacket]

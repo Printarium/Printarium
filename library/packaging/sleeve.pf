@@ -1,0 +1,13 @@
+// Zero-thickness sleeve. The two free edges meet without an overlap.
+blank(width: Length, depth: Length, height: Length): Blank =
+  half = width + depth
+  form.fold([
+    paper.rect((0mm, 0mm), (width, height)),
+    paper.rect((width, 0mm), (depth, height)),
+    paper.rect((half, 0mm), (width, height)),
+    paper.rect((half + width, 0mm), (depth, height)),
+  ], [
+    paper.join(0, 1, 90deg, mark = "crease"),
+    paper.join(1, 2, 90deg, mark = "crease"),
+    paper.join(2, 3, 90deg, mark = "crease"),
+  ])

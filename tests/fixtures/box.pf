@@ -1,0 +1,22 @@
+import geometry as g
+
+w = 100mm
+h = 45mm
+d = 15mm
+
+faces = [
+  g.rect(0mm, 0mm, w, h),     // 0 Front
+  g.rect(-d, 0mm, d, h),      // 1 Left
+  g.rect(w, 0mm, d, h),       // 2 Right
+  g.rect(0mm, -d, w, d),      // 3 Bottom
+  g.rect(0mm, h, w, d),       // 4 Top
+  g.rect(0mm, h + d, w, h),   // 5 Back
+]
+joints = [
+  paper.join(0, 1, 90deg, mark = "crease"),
+  paper.join(0, 2, 90deg, mark = "crease"),
+  paper.join(0, 3, 90deg, mark = "crease"),
+  paper.join(0, 4, 90deg, mark = "crease"),
+  paper.join(4, 5, 90deg, mark = "crease"),
+]
+emit [part(form.fold(faces, joints = joints))]

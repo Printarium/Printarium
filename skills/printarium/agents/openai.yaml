@@ -1,0 +1,4 @@
+interface:
+  display_name: "Printarium"
+  short_description: "Design, build and verify PF and PM print projects"
+  default_prompt: "Use $printarium to design a two-ink folding card and verify its proof, plates and folded model."

@@ -1,0 +1,11 @@
+from .. import geometry as g
+from ..carton import ornament as motif
+
+// Both sides share one physical boundary. Draw the reverse as it reads when turned over.
+outer = g.rect(0mm, 0mm, 55mm, 90mm)
+face = outer + [g.circle(12mm, 80mm, 2.5mm)]
+tree = art.svg("../carton/pine.svg", size = (25mm, 25mm))
+emit [part(form.fold([face]),
+  front = [g.at(tree.layer, 15mm, 42mm)],
+  reverse = motif.border(6, 7mm),
+)]

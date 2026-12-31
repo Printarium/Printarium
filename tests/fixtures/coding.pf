@@ -1,0 +1,17 @@
+sun = paper.disk((28mm, 39mm), 11mm)
+zone = paper.rect((80mm, 21mm), (20mm, 20mm))
+guard = paper.outset(zone, 1mm)
+base = part(paper.bifold((60mm, 60mm)),
+  front = [draw.fill(sun, color.black())],
+)
+
+gloss = finish.varnish(sun, id = "sun-gloss")
+serial = code.later("serial", zone, field = "item_uri", format = code.qr())
+ready = paper.add(base,
+  marks = [step.after(serial, gloss), gloss],
+  checks = [
+    rule.no_ink(guard, before = serial),
+    rule.no_varnish(guard, before = serial),
+  ],
+)
+emit [ready]

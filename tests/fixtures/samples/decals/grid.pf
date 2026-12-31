@@ -1,0 +1,16 @@
+type Maybe[A] = none | some(A)
+type Cell[A](key: Text, value: Maybe[A])
+
+put(c: Cell[Tile], p: Point): [Placement] =
+  match c.value
+    none => []
+    some(t) => [place(c.key, t, p)]
+
+grid(cells: [Cell[Tile]], cols: Int, pitch: Length, margin: Length): [Placement] =
+  require cols > 0, "Column count must be positive"
+  rows = (len(cells) + cols - 1) / cols
+  groups = for i in range(len(cells))
+    col = i % cols
+    row = rows - 1 - i / cols
+    put(cells[i], point(margin + col * pitch, margin + row * pitch))
+  concat(groups)

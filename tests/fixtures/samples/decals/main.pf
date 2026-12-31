@@ -1,0 +1,35 @@
+import grid
+
+label(ink: Color, gloss: Bool): Tile =
+  rim = disk(point(22mm, 22mm), 22mm)
+  mark = disk(point(10mm, 27mm), 5mm)
+  pad = rect(point(17mm, 14mm), size(16mm, 16mm))
+  lot = rect(point(18mm, 15mm), size(14mm, 14mm))
+  top =
+    if gloss
+      [mask("varnish", mark)]
+    else
+      []
+  tile(
+    size(44mm, 44mm)
+    front = [fill(mark, ink)]
+    reverse = [fill(disk(point(34mm, 27mm), 3mm), color.black())]
+    marks = [
+      trace("kisscut", contours(rim))
+      mask("white", pad)
+      coding("lot", lot)
+    ] + top
+  )
+
+lake = label(spot("Lake", "#196788"), true)
+ember = label(spot("Ember", "#D45F35"), false)
+cells = [
+  grid.Cell("a", grid.some(lake))
+  grid.Cell("b", grid.some(ember))
+  grid.Cell("c", grid.some(lake))
+  grid.Cell("d", grid.none)
+]
+positions = grid.grid(cells, 2, 50mm, 6mm)
+sheet = part(flat(size(106mm, 106mm)), placed = positions)
+
+emit labels = [sheet]

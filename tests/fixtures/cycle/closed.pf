@@ -1,0 +1,2 @@
+import grid as sample
+emit [sample.grid(90deg)]

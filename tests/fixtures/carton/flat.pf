@@ -1,0 +1,76 @@
+from .. import geometry as g
+import ornament as motif
+
+crease(a: Int, b: Int): Joint = paper.join(a, b, 90deg, mark = "crease")
+
+// The front starts at x = 0. The bottom edge of the glue tab lies at y = 0.
+w = 100mm
+h = 45mm
+d = 15mm
+glue = 8mm
+flap = 10mm
+tongue = 10mm
+inset = 1mm
+bottom = glue + h
+front = bottom + d
+top = front + h
+
+faces = [
+  g.rect(0mm, front, w, h),                    // 0 Front (root face)
+  g.rect(0mm, bottom, w, d),                   // 1 Bottom
+  g.rect(0mm, glue, w, h),                     // 2 Back
+  g.rect(0mm, 0mm, w, glue),                   // 3 Glue tab
+  g.rect(0mm, top, w, d),                      // 4 Top
+  g.rect(-d, front, d, h),                     // 5 Left end flap
+  g.rect(w, front, d, h),                      // 6 Right end flap
+  g.rect(-d - tongue, front + inset, tongue, h - 2 * inset), // 7 Left tuck tab
+  g.rect(w + d, front + inset, tongue, h - 2 * inset),      // 8 Right tuck tab
+  g.rect(-flap, bottom, flap, d),              // 9 Lower left dust flap
+  g.rect(w, bottom, flap, d),                  // 10 Lower right dust flap
+  g.rect(-flap, top, flap, d),                 // 11 Upper left dust flap
+  g.rect(w, top, flap, d),                     // 12 Upper right dust flap
+]
+
+// The end flaps meet the dust flaps along four unjoined edges. Each edge is a slit.
+joints = [
+  crease(0, 1), crease(1, 2), crease(2, 3), crease(0, 4),
+  crease(0, 5), crease(0, 6), crease(5, 7), crease(6, 8),
+  crease(1, 9), crease(1, 10), crease(4, 11), crease(4, 12),
+]
+
+tree = art.svg("pine.svg", size = (20mm, 20mm))
+title = art.typst("title.typ",
+  size = (58mm, 20mm), params = [("name", "PINE"), ("pieces", text(24))])
+// The heading uses the same spot ink. The matching green in the SVG is an sRGB color.
+pine = color.ink("Pine Green", color.rgb("#155444"))
+solid = color.tint([(pine, 1.0)])
+print = [
+  draw.fill(faces[0], color.rgb("#F8F3DF")),
+  g.at(tree.layer, 7mm, front + 12.5mm),
+  g.at(title.layer, 33mm, front + 12.5mm),
+  g.at(draw.group(motif.border(12, 7mm)), 0mm, front),
+  draw.fill([g.circle(-flap + 5mm, top + 6mm, 2mm)], solid),
+]
+
+// The back reads upright after a half turn. The centerline uses flat coordinates.
+tear = draw.path((w - 10mm, bottom - 5mm), [
+  draw.line((w - 18mm, bottom - 5mm)),
+  draw.cubic((w - 24mm, bottom - 5mm), (w - 24mm, bottom - 17mm),
+               (w - 18mm, bottom - 17mm)),
+])
+body = part(form.fold(faces, joints = joints),
+  front = print, marks = [tool.trace("perforate", [tear])])
+
+// A separate seal wraps from the back to the right flap without a scored crease.
+reach = 8mm
+wrap = 6mm
+band = 10mm
+center = 23mm
+strips = [g.rect(0mm, 0mm, reach, band), g.rect(reach, 0mm, wrap, band)]
+tapePrint = draw.fill(g.rect(0mm, 0mm, reach + wrap, band), solid)
+tape = part(form.fold(strips, joints = [paper.join(0, 1, 90deg)]),
+  front = [tapePrint])
+placement = ((w - reach, front + center + band / 2, -d),
+                 (1.0, 0.0, 0.0), (0.0, -1.0, 0.0))
+
+emit [instance("body", body), instance("tape", tape, pose = placement)]

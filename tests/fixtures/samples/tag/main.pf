@@ -1,0 +1,41 @@
+input intro: Text = "Field kit"
+input tagWidth: Length = 70mm
+
+type Row(art: Graphic, bottom: Length)
+type Run(next: Length, rows: [Row])
+type Hole(x: Length, top: Length, radius: Length)
+
+line(copy: Text, width: Length): Graphic =
+  params = [param("width", text(inMM(width))), param("copy", copy)]
+  art.typst("line.typ", params = params)
+
+flow(parts: [Text], width: Length, hole: Hole, margin: Length): Run =
+  narrow = hole.x - hole.radius - 9mm - margin
+  wide = width - 2 * margin
+  require narrow > 0mm and wide >= narrow, "No room for text"
+  fold s = Run(margin, []) for copy in parts
+    w =
+      if s.next < hole.top + hole.radius + 3mm
+        narrow
+      else
+        wide
+    art = line(copy, w)
+    edge = s.next + art.height
+    Run(edge + 3mm, append(s.rows, Row(art, edge)))
+
+copy = [
+  intro
+  "The strap has two settings. Refer to the enclosed fit guide."
+  "Keep the recycled sleeve for storing small components."
+  "Issue 07 / North Collection"
+]
+margin = 4mm
+hole = Hole(tagWidth - 15mm, 12mm, 7mm)
+run = flow(copy, tagWidth, hole, margin)
+h = max(run.next - 3mm, hole.top + hole.radius) + margin
+outline = rect(point(0mm, 0mm), size(tagWidth, h))
+eye = disk(point(hole.x, h - hole.top), hole.radius)
+layers = for row in run.rows
+  at(row.art.layer, point(margin, h - row.bottom))
+
+emit tag = [part(blank(outline, holes = [eye]), front = layers)]

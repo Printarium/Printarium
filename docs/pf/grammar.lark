@@ -1,0 +1,78 @@
+// PF logical token grammar. Use LALR and the layout pass in src/syntax/lexer.rs.
+// Outside () and [], end each nonempty logical line with _NL (even at EOF).
+// Then emit _INDENT or _DEDENT for changes in indentation, in spaces only.
+// Return to column zero at EOF. Inside delimiters insert a comma at a newline
+// after NAME, NUMBER, STRING, true, false, ')' or ']' unless followed by
+// ',', ')', ']' or '.'. Ignore comments and blank lines for both rules.
+// File roles, binding, evaluation and resource bounds are defined in language.md.
+%declare _NL _INDENT _DEDENT
+start: _BOM? import_decl* input_decl* (function | data_decl)* entry?
+import_decl: "import" module_alias ("," module_alias)* _NL
+           | "from" source_module "import" (members | grouped_members) _NL
+module_alias: module_path ["as" NAME]
+module_path: NAME ("." NAME)*
+source_module: module_path | ("." | "..")+ module_path?
+members: member_alias ("," member_alias)*
+grouped_members: "(" member_alias ("," member_alias)* ","? ")"
+member_alias: NAME ["as" NAME]
+input_decl: "input" NAME ":" NAME "=" literal _NL
+?literal: "-"? NUMBER | STRING | "true" | "false"
+
+data_decl: "type" NAME generics? (record | choice) _NL
+record: "(" [field ("," field)* ","?] ")"
+field: NAME ":" type
+choice: "=" variant ("|" variant)*
+variant: NAME ["(" [types] ")"]
+generics: "[" names "]"
+names: NAME ("," NAME)* ","?
+types: type ("," type)* ","?
+qualified: NAME ["." NAME]
+?type: qualified ["[" [types] "]"]
+     | "[" type "]" -> array_type
+     | "(" type "," types ")" -> tuple_type
+function: NAME generics? "(" [parameters] ")" ":" type "=" value
+parameters: parameter ("," parameter)* ","?
+parameter: field ["=" expr]
+
+entry: statement* ("emit" value | named_emit+)
+named_emit: "emit" NAME "=" value
+?statement: NAME "=" value -> binding
+          | "require" expr "," STRING _NL -> requirement
+suite: _NL _INDENT statement* value _DEDENT
+?value: expr _NL
+      | suite
+      | "if" expr suite "else" suite -> conditional
+      | "match" expr _NL _INDENT arm+ _DEDENT -> selection
+      | ["fold" NAME "=" expr] "for" NAME "in" source suite -> iteration
+arm: qualified ["(" [names] ")"] "=>" value
+source: expr [".." expr]
+
+?expr: disjunction
+?disjunction: conjunction ("or" conjunction)*
+?conjunction: equality ("and" equality)*
+?equality: relation (("==" | "!=") relation)?
+?relation: sum (("<" | "<=" | ">" | ">=") sum)?
+?sum: product (("+" | "-") product)*
+?product: unary (("*" | "/" | "%") unary)*
+?unary: ("-" | "not") unary | postfix
+?postfix: atom (member | index | call)*
+member: "." (NAME | "fold")
+index: "[" expr "]" | "[" expr? ".." expr? "]" -> slice
+?atom: NAME | NUMBER | STRING
+     | "true" -> yes
+     | "false" -> no
+     | "[" [values] "]" -> array
+     | "(" expr ")" -> parens
+     | "(" expr "," values ")" -> tuple
+call: "(" [arguments] ")"
+arguments: argument ("," argument)* ","?
+?argument: NAME "=" expr -> named
+         | expr
+values: expr ("," expr)* ","?
+
+_BOM: /\A\ufeff/
+NAME: /(?!(?:import|from|as|input|type|match|fold|for|in|emit|require|if|else|true|false|not|and|or)\b)[A-Za-z_][A-Za-z0-9_]*/
+NUMBER: /(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?:mm|pt|deg)?(?![A-Za-z0-9_])/
+STRING: /"(?:[^"\\\x00-\x1f]|\\["\\nrt])*"/
+%ignore /[ \t]+|\r?\n/
+%ignore /\/\/[^\r\n]*/

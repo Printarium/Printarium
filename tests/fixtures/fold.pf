@@ -1,0 +1,10 @@
+import geometry as g
+// The shared edge at x = 60 mm points up along the first face's counterclockwise contour.
+split = 60mm
+left = g.rect(0mm, 0mm, split, 60mm)
+right = g.rect(split, 0mm, 100mm - split, 60mm)
+seam = paper.join(0, 1, 90deg, mark = "crease")
+
+// Folding maps (95, 55) to (60, 55, -35).
+dot = draw.fill([g.circle(split + 35mm, 55mm, 2mm)], color.rgb("#C54C36"))
+emit [part(form.fold([left, right], joints = [seam]), front = [dot])]

@@ -1,0 +1,35 @@
+// Left binding. Each pair is read left to right on its own side.
+order(n: Int): [(Int, Int)] =
+  sides = for i in range(n / 4)
+    [(n - 1 - 2 * i, 2 * i), (2 * i + 1, n - 2 - 2 * i)]
+  concat(sides)
+
+pad(pages: [Graphic]): [Graphic] =
+  require len(pages) > 0, "Expected at least one page"
+  extra = (4 - len(pages) % 4) % 4
+  pages + repeat(frame(pages[0].size, []), extra)
+
+_panel(g: Graphic, x: Length, shift: Length): Layer =
+  clip(rect(point(x, 0mm), g.size), at(g.layer, point(x + shift, 0mm)))
+
+_spread(pages: [Graphic], pair: (Int, Int), shift: Length): [Layer] =
+  left = pages[pair[0]]
+  right = pages[pair[1]]
+  [_panel(left, 0mm, shift), _panel(right, left.width, -shift)]
+
+// The outside face of each sheet comes first.
+impose_with_creep(pages: [Graphic], increment: Length): [Part] =
+  full = pad(pages)
+  same = for g in full
+    g.size == full[0].size
+  require all(same), "Mixed page sizes"
+  pairs = order(len(full))
+  sheet = flat(size(2 * full[0].width, full[0].height))
+  for i in range(len(pairs) / 2)
+    body = part(sheet
+      front = _spread(full, pairs[2 * i], i * increment)
+      reverse = _spread(full, pairs[2 * i + 1], i * increment)
+    )
+    instance("sheet-" + text(i + 1), body)
+
+impose(pages: [Graphic]): [Part] = impose_with_creep(pages, 0mm)

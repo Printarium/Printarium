@@ -1,0 +1,11 @@
+count(n: Int): Int =
+ fold sum = 0 for i in range(n)
+  sum + i + 1
+
+s = 2mm * count(6)
+boundary = draw.path((0mm, 0mm), [
+  draw.line((s, 0mm)), draw.line((s, s)), draw.line((0mm, s)),
+], closed = true)
+face = [boundary]
+ink = draw.fill(face, color.rgb("#DF6C31"))
+emit [part(form.fold([face]), front = [ink])]

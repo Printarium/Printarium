@@ -1,0 +1,27 @@
+type Ticket(serial: Text, answer: Text)
+
+ticket(data: Ticket): Part =
+  stock = flat(size(100mm, 50mm))
+  tear = path(point(75mm, 0mm), [line(point(75mm, 50mm))])
+  cover = rect(point(12mm, 10mm), size(45mm, 12mm))
+  title = art.typst("ticket.typ", params = [param("serial", data.serial)], size = size(100mm, 50mm))
+  answer = art.typst("answer.typ", params = [param("answer", data.answer)], size = size(45mm, 12mm))
+  face = [
+    title.layer
+    at(answer.layer, point(12mm, 10mm))
+  ]
+  card = part(
+    stock
+    front = face
+    marks = [trace("perforate", [tear]), mask("scratch", cover)]
+  )
+  instance(data.serial, card)
+
+data = [
+  Ticket("N-007", "NORTH")
+  Ticket("N-008", "SOUTH")
+  Ticket("N-009", "WEST")
+]
+
+emit tickets = for row in data
+  ticket(row)

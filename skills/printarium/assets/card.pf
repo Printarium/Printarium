@@ -1,0 +1,10 @@
+input w: Length = 40mm
+input h: Length = 50mm
+
+stock = bifold(size(w, h))
+inks = [color.black(), spot("Lake Blue", "#12659A")]
+patches = for i in 0..2
+  area = rect(point(i * w + 5mm, 5mm), size(w - 10mm, h - 10mm))
+  fill(area, inks[i])
+
+emit card = [part(stock, front = patches)]

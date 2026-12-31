@@ -1,0 +1,27 @@
+// Anchor a graphic by the centre of its trim. Keep the ratio on both axes.
+matrix(g: Graphic, at: Point, size: Size, scale: Real): Matrix =
+  x = at[0] + (size[0] - g.width * scale) / 2
+  y = at[1] + (size[1] - g.height * scale) / 2
+  (scale, 0.0, 0.0, scale, x, y)
+
+center(g: Graphic, at: Point, size: Size): Layer =
+  m = matrix(g, at, size, 1.0)
+  if m[4] == 0mm and m[5] == 0mm
+    g.layer
+  else
+    draw.transform(g.layer, m)
+
+scale_for(g: Graphic, size: Size, fill: Bool): Real =
+  x = size[0] / g.width
+  y = size[1] / g.height
+  if (x > y) == fill
+    x
+  else
+    y
+
+fit(g: Graphic, at: Point, size: Size): Layer =
+  draw.transform(g.layer, matrix(g, at, size, scale_for(g, size, false)))
+
+cover(g: Graphic, at: Point, size: Size): Layer =
+  m = matrix(g, at, size, scale_for(g, size, true))
+  draw.clip(paper.rect(at, size), draw.transform(g.layer, m))

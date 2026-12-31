@@ -1,0 +1,15 @@
+// A 60 × 30 mm sheet with a hole on the fold. Each face owns one semicircle.
+center = (30mm, 15mm)
+left = draw.path((0mm, 0mm), [
+  draw.line((30mm, 0mm)), draw.line((30mm, 10mm)),
+  draw.arc(center, (30mm, 20mm), ccw = false),
+  draw.line((30mm, 30mm)), draw.line((0mm, 30mm)),
+], closed = true)
+right = draw.path((30mm, 0mm), [
+  draw.line((60mm, 0mm)), draw.line((60mm, 30mm)),
+  draw.line((30mm, 30mm)), draw.line((30mm, 20mm)),
+  draw.arc(center, (30mm, 10mm), ccw = false),
+], closed = true)
+
+seam = paper.join(0, 1, 90deg, mark = "crease")
+emit [part(form.fold([[left], [right]], joints = [seam]))]

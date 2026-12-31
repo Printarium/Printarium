@@ -1,0 +1,14 @@
+rect(x: Length, y: Length, w: Length, h: Length): Region =
+  edges = [
+    draw.line((x + w, y)),
+    draw.line((x + w, y + h)),
+    draw.line((x, y + h)),
+  ]
+  [draw.path((x, y), edges, closed = true)]
+
+circle(x: Length, y: Length, r: Length): Path =
+  start = (x + r, y)
+  draw.path(start, [draw.arc((x, y), start)], closed = true)
+
+at(layer: Layer, x: Length, y: Length): Layer =
+  draw.transform(layer, (1.0, 0.0, 0.0, 1.0, x, y))

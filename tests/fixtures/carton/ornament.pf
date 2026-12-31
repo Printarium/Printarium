@@ -1,0 +1,9 @@
+// Array order sets paint order. Count and spacing are ordinary parameters.
+border(n: Int, pitch: Length): [Layer] =
+  for i in 0..n
+    x = 9mm + i * pitch
+    peak = path(point(x, 4mm), [
+      line(point(x + 2mm, 7mm))
+      line(point(x + 4mm, 4mm))
+    ], closed = true)
+    fill([peak], rgb("#D86432"))

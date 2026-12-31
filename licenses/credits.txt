@@ -1,0 +1,596 @@
+Additional copyright statements from package sources and documentation
+
+approx v0.5.1
+Copyright 2015 Brendan Zabarauskas
+
+arrayvec v0.7.9
+Copyright 2012-2016 The Rust Project Developers.
+
+bincode v1.3.3
+Copyright (c) 2015 Andrew Gallant
+
+bit-set v0.8.0
+Copyright 2012-2014 The Rust Project Developers.
+
+bit-vec v0.8.0
+Copyright 2012-2023 The Rust Project Developers.
+
+bitflags v2.13.2
+Copyright 2014 The Rust Project Developers.
+
+brotli-decompressor v5.0.3
+Copyright 2013 Google Inc. All Rights Reserved.
+
+bumpalo v3.20.4
+Copyright 2012-2014 The Rust Project Developers.
+Copyright 2012-2017 The Rust Project Developers.
+Copyright 2014 The Rust Project Developers.
+Copyright 2015 The Rust Project Developers.
+Copyright 2018 The Rust Project Developers.
+
+clap_builder v4.6.10
+Copyright (c) 2015 The Rust Project Developers
+
+clap_derive v4.6.9
+Copyright 2018 Guillaume Pinot (@TeXitoi) <texitoi@texitoi.eu>,
+Kevin Knapp (@kbknapp) <kbknapp@gmail.com>, and
+Ana Hobden (@hoverbear) <operator@hoverbear.org>
+
+color v0.3.3
+Copyright 2024 the Color Authors
+
+cpubits v0.1.1
+Copyright (c) 2014 Alex Crichton. Dual-licensed Apache 2.0 + MIT.
+
+ecow v0.2.6
+Copyright (c) 2018 The Servo Project Developers
+
+encoding_rs v0.8.44
+Copyright Mozilla Foundation.
+
+euclid v0.22.14
+Copyright 2013 The Servo Project Developers.
+Copyright 2014 The Servo Project Developers.
+Copyright 2018 The Servo Project Developers.
+
+fancy-regex v0.16.2
+Copyright 2016 The Fancy Regex Authors.
+Copyright 2025 The Fancy Regex Authors.
+
+fearless_simd v0.4.1
+Copyright 2024 the Fearless_SIMD Authors
+Copyright 2025 the Fearless_SIMD Authors
+
+fearless_simd v1.4.0
+Copyright 2024 the Fearless_SIMD Authors
+Copyright 2025 the Fearless_SIMD Authors
+Copyright 2026 the Fearless_SIMD Authors
+
+find-msvc-tools v0.1.18
+Copyright 2015 The Rust Project Developers.
+Copyright © 2015-2017 winapi-rs developers
+Copyright © 2017 winapi-rs developers
+
+flate2 v1.2.0
+Copyright 2013 The Rust Project Developers.
+
+float-cmp v0.9.0
+Copyright 2014-2020 Optimal Computing (NZ) Ltd.
+
+form_urlencoded v1.2.3
+Copyright 2013-2016 The rust-url developers.
+
+hayro-syntax v0.7.2
+Copyright 2018 the Kurbo Authors
+
+icu_provider v2.4.0
+Copyright 2015 The Rust Project Developers.
+
+idna v1.1.0
+Copyright 2013 The rust-url developers.
+Copyright 2013-2014 The rust-url developers.
+Copyright 2016 The rust-url developers.
+Copyright The rust-url developers.
+
+idna_adapter v1.2.2
+Copyright The rust-url developers.
+
+image v0.25.10
+Copyright (c) 2018 Guillaume Gomez
+
+kamadak-exif v0.6.2
+Copyright (c) 2016 KAMADA Ken'ichi.
+Copyright (c) 2017 KAMADA Ken'ichi.
+Copyright (c) 2020 KAMADA Ken'ichi.
+
+kurbo v0.13.2
+Copyright 2018 the Kurbo Authors
+Copyright 2019 the Kurbo Authors
+Copyright 2020 the Kurbo Authors
+Copyright 2021 the Kurbo Authors
+Copyright 2022 the Kurbo Authors
+Copyright 2023 the Kurbo Authors
+Copyright 2024 the Kurbo Authors
+Copyright 2025 the Kurbo Authors
+Copyright 2026 the Kurbo Authors
+
+libm v0.2.16
+Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+Copyright (C) 2004 by Sun Microsystems, Inc. All rights reserved.
+Copyright (c) 2005 David Schultz <das@FreeBSD.ORG>
+Copyright (c) 2021-2022 Alexei Sibidanov.
+Copyright 2004 Sun Microsystems, Inc.  All Rights Reserved.
+
+linebender_resource_handle v0.1.1
+Copyright 2022 the Raw Resource Handle Authors
+Copyright 2024 the Raw Resource Handle Authors
+
+linked-hash-map v0.5.6
+Copyright 2013 The Rust Project Developers.
+
+lock_api v0.4.14
+Copyright 2016 Amanieu d'Antras
+Copyright 2018 Amanieu d'Antras
+
+log v0.4.35
+Copyright 2014-2015 The Rust Project Developers.
+Copyright 2015 The Rust Project Developers.
+
+lru v0.16.4
+Copyright (c) 2016 Jerome Froelich
+
+moxcms v0.8.2
+Copyright (c) Radzivon Bartoshyk 12/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 2/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 3/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 4/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 5/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 6/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 7/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 8/2025. All rights reserved.
+Copyright 2024 (c) the Radzivon Bartoshyk. All rights reserved.
+
+num-bigint v0.4.8
+Copyright 2013-2014 The Rust Project Developers.
+
+num-integer v0.1.47
+Copyright 2013-2014 The Rust Project Developers.
+
+num-rational v0.4.2
+Copyright 2013-2014 The Rust Project Developers.
+
+num-traits v0.2.19
+Copyright 2013-2014 The Rust Project Developers.
+
+parking_lot v0.12.5
+Copyright 2016 Amanieu d'Antras
+
+parking_lot_core v0.9.12
+Copyright 2016 Amanieu d'Antras
+
+peniko v0.6.1
+Copyright 2022 the Peniko Authors
+Copyright 2024 the Peniko Authors
+
+percent-encoding v2.3.2
+Copyright 2013-2016 The rust-url developers.
+
+pic-scale v0.7.18
+Copyright (c) Radzivon Bartoshyk 01/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 03/2026. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 04/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 05/2024. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 11/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 11/2026. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 12/2024. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 12/2026. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 3/2026. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 4/2026. All rights reserved.
+Copyright (c) Radzivon Bartoshyk, 10/2024. All rights reserved.
+
+polycool v0.4.0
+Copyright 2025 the Kurbo Authors
+
+pxfm v0.2.4
+Copyright (c) Radzivon Bartoshyk 12/2026. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 4/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 6/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 7/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 8/2025. All rights reserved.
+Copyright (c) Radzivon Bartoshyk 9/2025. All rights reserved.
+
+rand v0.8.8
+Copyright 2013 The Rust Project Developers.
+Copyright 2013-2017 The Rust Project Developers.
+Copyright 2017 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2018-2020 Developers of the Rand project.
+Copyright 2021 Developers of the Rand project.
+
+rand_chacha v0.3.1
+Copyright 2018 Developers of the Rand project.
+Copyright 2019 The CryptoCorrosion Contributors
+Copyright 2020 Developers of the Rand project.
+
+rand_core v0.6.4
+Copyright 2017-2018 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2019 Developers of the Rand project.
+
+resvg v0.47.0
+Copyright 2018 the Resvg Authors
+Copyright 2019 the Resvg Authors
+Copyright 2020 the Resvg Authors
+Copyright 2023 the Resvg Authors
+
+robust v1.2.0
+Copyright 2017 The Spade Developers.
+Copyright 2020 The GeoRust Project Developers.
+
+ryu v1.0.23
+Copyright 2018 Ulf Adams
+
+serde_cbor v0.11.2
+Copyright 2017 Serde Developers
+
+simplecss v0.2.2
+Copyright 2016 the SimpleCSS Authors
+Copyright 2019 the SimpleCSS Authors
+
+siphasher v1.0.6
+Copyright 2012-2015 The Rust Project Developers.
+Copyright 2014 The Rust Project Developers.
+
+spin v0.9.9
+Copyright 2014 The Rust Project Developers.
+
+stable_deref_trait v1.2.1
+Copyright 2017 Robert Grosse
+
+svgtypes v0.16.2
+Copyright 2018 the SVG Types Authors
+Copyright 2021 the SVG Types Authors
+Copyright 2022 the SVG Types Authors
+Copyright 2023 the SVG Types Authors
+Copyright 2024 the SVG Types Authors
+
+syntect v5.3.0
+Copyright 2013 The Rust Project Developers.
+
+tiny-skia v0.12.0
+Copyright 2006 The Android Open Source Project
+Copyright 2009 The Android Open Source Project
+Copyright 2011 Google Inc.
+Copyright 2011 The Android Open Source Project
+Copyright 2012 Google Inc.
+Copyright 2016 Google Inc.
+Copyright 2018 Google Inc.
+Copyright 2020 Yevhenii Reizner
+
+tiny-skia-path v0.12.0
+Copyright 2006 The Android Open Source Project
+Copyright 2008 The Android Open Source Project
+Copyright 2014 Google Inc.
+Copyright 2020 Yevhenii Reizner
+
+toml v0.8.23
+Copyright 2017 Serde Developers
+
+typst-library v0.15.1
+Copyright (c) 2017 Martin Geisler.
+
+typst-syntax v0.15.1
+Copyright 2012-2015 The Rust Project Developers.
+
+unicode-bidi v0.3.18
+Copyright 2015 The Servo Project Developers.
+Copyright 2017 The Servo Project Developers.
+Copyright 2023 The Mozilla Foundation.
+
+unicode-normalization v0.1.26
+Copyright 2012-2015 The Rust Project Developers.
+Copyright 2012-2018 The Rust Project Developers.
+Copyright 2019 The Rust Project Developers.
+
+unicode-properties v0.1.5
+Copyright 2012-2015 The Rust Project Developers.
+
+unicode-script v0.5.9
+Copyright 2012-2018 The Rust Project Developers.
+
+unicode-segmentation v1.14.0
+Copyright 2012-2014 The Rust Project Developers.
+Copyright 2012-2015 The Rust Project Developers.
+Copyright 2012-2018 The Rust Project Developers.
+
+url v2.5.9
+Copyright 2013-2015 The rust-url developers.
+Copyright 2013-2016 The rust-url developers.
+Copyright 2016 The rust-url developers.
+
+usvg v0.47.0
+Copyright 2018 the Resvg Authors
+Copyright 2019 the Resvg Authors
+Copyright 2021 the Resvg Authors
+Copyright 2022 the Resvg Authors
+Copyright 2023 the Resvg Authors
+Copyright 2024 the Resvg Authors
+
+vello_common v0.0.8
+Copyright 2024 the Vello Authors
+Copyright 2025 the Vello Authors
+Copyright 2026 the Vello Authors
+
+vello_cpu v0.0.8
+Copyright 2025 the Vello Authors and the Parley Authors
+Copyright 2026 the Vello Authors
+
+wasmparser v0.239.0
+Copyright 2017 Mozilla Foundation
+Copyright 2018 Mozilla Foundation
+Copyright 2019 Mozilla Foundation
+Copyright 2020 Mozilla Foundation
+Copyright 2024 Mozilla Foundation
+
+yaml-rust v0.4.5
+Copyright 2015, Yuheng Chen.
+
+zerocopy v0.8.66
+Copyright 2018 The Fuchsia Authors
+Copyright 2022 The Fuchsia Authors
+Copyright 2024 The Fuchsia Authors
+Copyright 2025 The Fuchsia Authors
+
+zerocopy-derive v0.8.66
+Copyright 2024 The Fuchsia Authors
+Copyright 2026 The Fuchsia Authors
+
+zune-core v0.5.6
+Copyright (c) 2023.
+
+zune-jpeg v0.5.19
+Copyright (c) 2023.
+Copyright (c) 2025.
+Copyright (c) 2026.
+
+color_quant v1.1.0 — NeuQuant
+
+NeuQuant Neural-Net Quantization Algorithm by Anthony Dekker, 1994.
+See "Kohonen neural networks for optimal colour quantization"
+in "Network: Computation in Neural Systems" Vol. 5 (1994) pp 351-367.
+for a discussion of the algorithm.
+See also http://members.ozemail.com.au/~dekker/NEUQUANT.HTML
+
+Incorporated bugfixes and alpha channel handling from pngnq
+http://pngnq.sourceforge.net
+
+Copyright (c) 2014 The Piston Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+NeuQuant Neural-Net Quantization Algorithm
+------------------------------------------
+
+Copyright (c) 1994 Anthony Dekker
+
+NEUQUANT Neural-Net quantization algorithm by Anthony Dekker, 1994.
+See "Kohonen neural networks for optimal colour quantization"
+in "Network: Computation in Neural Systems" Vol. 5 (1994) pp 351-367.
+for a discussion of the algorithm.
+See also  http://members.ozemail.com.au/~dekker/NEUQUANT.HTML
+
+Any party obtaining a copy of these files from the author, directly or
+indirectly, is granted, free of charge, a full and unrestricted irrevocable,
+world-wide, paid up, royalty-free, nonexclusive right and license to deal
+in this software and documentation files (the "Software"), including without
+limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons who receive
+copies from any such party to do so, with the only requirement being
+that this copyright notice remain intact.
+
+image v0.25.10 — JPEG transform
+
+fdct is a Rust translation of jfdctint.c from the
+Independent JPEG Group's libjpeg version 9a
+obtained from http://www.ijg.org/files/jpegsr9a.zip
+It comes with the following conditions of distribution and use:
+
+    In plain English:
+
+    1. We don't promise that this software works.  (But if you find any bugs,
+        please let us know!)
+    2. You can use this software for whatever you want.  You don't have to pay us.
+    3. You may not pretend that you wrote this software.  If you use it in a
+       program, you must acknowledge somewhere in your documentation that
+       you've used the IJG code.
+
+    In legalese:
+
+    The authors make NO WARRANTY or representation, either express or implied,
+    with respect to this software, its quality, accuracy, merchantability, or
+    fitness for a particular purpose.  This software is provided "AS IS", and you,
+    its user, assume the entire risk as to its quality and accuracy.
+
+    This software is copyright (C) 1991-2014, Thomas G. Lane, Guido Vollbeding.
+    All Rights Reserved except as specified below.
+
+    Permission is hereby granted to use, copy, modify, and distribute this
+    software (or portions thereof) for any purpose, without fee, subject to these
+    conditions:
+    (1) If any part of the source code for this software is distributed, then this
+    README file must be included, with this copyright and no-warranty notice
+    unaltered; and any additions, deletions, or changes to the original files
+    must be clearly indicated in accompanying documentation.
+    (2) If only executable code is distributed, then the accompanying
+    documentation must state that "this software is based in part on the work of
+    the Independent JPEG Group".
+    (3) Permission for use of this software is granted only if the user accepts
+    full responsibility for any undesirable consequences; the authors accept
+    NO LIABILITY for damages of any kind.
+
+    These conditions apply to any software derived from or based on the IJG code,
+    not just to the unmodified library.  If you use our work, you ought to
+    acknowledge us.
+
+    Permission is NOT granted for the use of any IJG author's name or company name
+    in advertising or publicity relating to this software or products derived from
+    it.  This software may be referred to only as "the Independent JPEG Group's
+    software".
+
+    We specifically permit and encourage the use of this software as the basis of
+    commercial products, provided that all warranty or liability claims are
+    assumed by the product vendor.
+
+libm v0.2.16 — Math source notices
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ *
+ */
+
+/* origin: core-math/src/binary64/cbrt/cbrt.c
+ * Copyright (c) 2021-2022 Alexei Sibidanov.
+ * Ported to Rust in 2025 by Trevor Gross.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 2004 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+/*
+ * ====================================================
+ * Copyright 2004 Sun Microsystems, Inc.  All Rights Reserved.
+ *
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+resvg v0.47.0 — IIR blur
+
+// Copyright 2020 the Resvg Authors
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+// An IIR blur.
+//
+// Based on http://www.getreuer.info/home/gaussianiir
+//
+// Licensed under 'Simplified BSD License'.
+
+BSD 2-Clause terms for the IIR blur
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+
+two-face v0.4.5 — bat NOTICE
+
+Copyright (c) 2018-2021 bat-developers (https://github.com/sharkdp/bat).
+
+bat is made available under the terms of either the MIT License or the Apache
+License 2.0, at your option.
+
+See the [LICENSE-APACHE](./bat/LICENSE-APACHE) and
+[LICENSE-MIT](./bat/LICENSE-MIT) files for license details.
+
+typst-syntax v0.15.1 — rustc path_relative_from
+
+Copyright 2012-2015 The Rust Project Developers.
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+typst-utils v0.15.1 — LLVM powidf2
+
+Ported from https://github.com/llvm/llvm-project/blob/0ee439b/compiler-rt/lib/builtins/powidf2.c
+Copyright: The LLVM Project, under the Apache License v2.0 with LLVM Exceptions.

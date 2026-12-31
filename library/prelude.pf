@@ -1,0 +1,31 @@
+// Portable constructions. Local declarations take precedence over these names.
+flat(size: Size, thickness: Length = 0mm): Blank = paper.flat(size, thickness)
+bifold(panel: Size): Blank = paper.bifold(panel)
+blank(outer: Region, holes: [Region] = []): Blank = form.fold([outer + concat(holes)])
+rect(at: Point, size: Size): Region = paper.rect(at, size)
+disk(at: Point, radius: Length): Region = paper.disk(at, radius)
+contours(area: Region): [Path] = area
+line(to: Point): Segment = draw.line(to)
+cubic(a: Point, b: Point, to: Point): Segment = draw.cubic(a, b, to)
+path(start: Point, segments: [Segment], closed: Bool = false): Path = draw.path(start, segments, closed)
+fill(area: Region, color: Color): Layer = draw.fill(area, color)
+clip(window: Region, layer: Layer): Layer = draw.clip(window, layer)
+at(layer: Layer, p: Point): Layer = draw.transform(layer, (1.0, 0.0, 0.0, 1.0, p.x, p.y))
+rgb(hex: Text): Color = color.rgb(hex)
+spot(name: Text, hex: Text): Color = color.tint([(color.ink(name, rgb(hex)), 1.0)])
+frame(size: Size, layers: [Layer]): Graphic = art.frame(size, layers)
+param(name: Text, value: Text): (Text, Text) = (name, value)
+
+trace(kind: Text, paths: [Path], side: Side = side.front()): Step = tool.trace(kind, paths, side)
+mask(kind: Text, region: Region, side: Side = side.front()): Step =
+  if kind == "white"
+    finish.ink(color.ink("White", rgb("#FFFFFF")), finish.solid(region), true, side)
+  else
+    finish.cover(kind, finish.solid(region), side)
+coding(field: Text, area: Region, side: Side = side.front()): Step =
+  code.later(field, area, field, code.qr(), side)
+
+crease(a: Text, b: Text, angle: Angle = 90deg): Seam = hinge(a, b, angle, "crease")
+axis(x: Real, y: Real, z: Real): Axis = (x, y, z)
+point3(x: Length, y: Length, z: Length): Point3 = (x, y, z)
+pose3(origin: Point3, x: Axis, y: Axis): Pose = (origin, x, y)

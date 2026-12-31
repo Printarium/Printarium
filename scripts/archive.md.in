@@ -1,0 +1,28 @@
+# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/prtm-dark.svg"><img src="assets/prtm.svg" width="44" height="44" align="middle" alt=""></picture> Printarium {version} · {platform}
+
+Open [the illustrated user guide](printarium-user-guide-{version}.pdf) for installation and a walkthrough of the sample card. The compiler includes Typst, the language server and the PF library.
+
+## First build
+
+Copy [card.pf](card.pf) and [Printarium.pm](Printarium.pm) to a writable folder. Open {shell} there. If you chose the portable archive, {install}
+
+```{language}
+prtm --version
+prtm check card.pf
+prtm build card.pf
+prtm build --out layered
+prtm build card.pf --view plates
+prtm build card.pf --view model
+```
+
+| Open | What to look for |
+| --- | --- |
+| `build/card.pdf` | An 80 × 50 mm front with two patches, Black and Lake Blue |
+| `build/card-marks.pdf` | The outside cut and a crease at x = 40 mm |
+| `layered/card.pdf` | Switch Artwork, Cut and Crease on or off in the viewer’s Layers panel |
+| `review/plates/card/` | One PDF and one grayscale PNG for each ink |
+| `review/model/card/model.glb` | A right angle between the panels |
+
+You can copy a [library module](library/README.md) into a project and edit it there.
+
+[Installation](https://github.com/Printarium/Printarium/blob/{revision}/docs/guide/install.md) · [Manual](https://github.com/Printarium/Printarium/blob/{revision}/docs/README.md) · [Pack](https://github.com/Printarium/Printarium-Pack/releases/tag/v{version}) · [MIT license](LICENSE) · [Third-party software](licenses/third-party/README.md)

@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  test:
+    name: Test ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix: &platforms
+        include:
+          - {os: ubuntu-22.04, target: x86_64-unknown-linux-gnu}
+          - {os: windows-2025, target: x86_64-pc-windows-msvc}
+          - {os: macos-15-intel, target: x86_64-apple-darwin}
+          - {os: macos-26, target: aarch64-apple-darwin}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Resolve the temporary directory
+        if: runner.os == 'macOS'
+        run: echo "TMPDIR=$(cd "$RUNNER_TEMP" && pwd -P)" >> "$GITHUB_ENV"
+      - name: Rust toolchain
+        run: |
+          rustup default stable
+          rustup component add rustfmt clippy
+          rustc -Vv
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          shared-key: test-${{ matrix.os }}
+      - name: Formatting
+        if: runner.os == 'Linux'
+        run: cargo fmt --all -- --check
+      - name: Base tests
+        run: cargo test --locked
+      - name: Full tests with Typst
+        run: cargo test --locked --all-features
+      - name: Clippy on both configurations
+        shell: bash
+        run: |
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+      - uses: actions/setup-python@v6
+        if: runner.os == 'Linux'
+        with:
+          python-version: '3.12'
+      - name: Check extension version and download links
+        if: runner.os == 'Linux'
+        run: python3 scripts/package.py files
+      - uses: actions/setup-node@v6
+        if: runner.os == 'Linux'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build and test the installed VSIX
+        if: runner.os == 'Linux'
+        working-directory: editors/vscode
+        run: |
+          npm ci
+          npm test
+          npm run package
+          curl -fsSL --retry 3 https://update.code.visualstudio.com/latest/linux-x64/stable -o "$RUNNER_TEMP/vscode.tar.gz"
+          tar -xzf "$RUNNER_TEMP/vscode.tar.gz" -C "$RUNNER_TEMP"
+          VSCODE_EXECUTABLE="$RUNNER_TEMP/VSCode-linux-x64/code" \
+            PRTM_EXECUTABLE="$GITHUB_WORKSPACE/target/debug/prtm" xvfb-run -a npm run test:installed
+      - name: Pack the editor and skill
+        if: runner.os == 'Linux' && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch')
+        run: python3 scripts/package.py extras
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux' && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch')
+        with:
+          name: editor-and-skill
+          path: build/dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  package:
+    name: Package ${{ matrix.target }}
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix: *platforms
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set build time and check the version
+        shell: bash
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["package"]["version"])')
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+          rustup default stable
+          rustc -Vv
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          shared-key: release-${{ matrix.os }}
+          cache-on-failure: true
+      - name: Build full CLI
+        run: cargo build --release --locked --all-features
+      - name: Sign and check the local Mach-O binary
+        if: runner.os == 'macOS'
+        run: |
+          codesign --force --sign - target/release/prtm
+          codesign --verify --strict target/release/prtm
+      - name: Download the matching user guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p build
+          guide="printarium-user-guide-$VERSION.pdf"
+          digest=$(gh release view "v$VERSION" -R Printarium/Printarium-Pack --json assets \
+            --jq ".assets[] | select(.name == \"$guide\") | .digest")
+          gh release download "v$VERSION" -R Printarium/Printarium-Pack -D build -p "$guide"
+          python - "build/$guide" "$digest" <<'PY'
+          import hashlib, pathlib, sys
+          if "sha256:" + hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2]:
+              sys.exit("The guide does not match the published PDF")
+          PY
+      - name: Pack, extract and test the CLI
+        run: python scripts/package.py ${{ matrix.target }}
+      - name: Build, install, test and remove Windows Setup
+        if: runner.os == 'Windows'
+        run: ./scripts/windows/install.ps1 -Version $env:VERSION
+      - name: Build, install, test and remove the native package
+        if: runner.os != 'Windows'
+        run: bash scripts/install-unix.sh "$VERSION" "${{ matrix.target }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: build/dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: [test, package]
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+          path: ${{ runner.temp }}/dist
+      - name: Resolve the release file list
+        run: python3 scripts/package.py files > "$RUNNER_TEMP/release-files"
+      - name: Publish verified archives
+        working-directory: ${{ runner.temp }}/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          mapfile -t files < "$RUNNER_TEMP/release-files"
+          if gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null; then
+            gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --clobber "${files[@]}"
+          else
+            gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag \
+              --title "Printarium $version" --generate-notes "${files[@]}"
+          fi
+          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" -D verify
+          for file in "${files[@]}"; do
+            cmp "$file" "verify/$file"
+          done

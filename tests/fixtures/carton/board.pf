@@ -1,0 +1,103 @@
+from .. import geometry as g
+
+crease(a: Int, b: Int): Joint = paper.join(a, b, 90deg, mark = "crease")
+
+// Synthetic dimensions extend to the intersections of the reference planes.
+// The virtual lower left corner of the front panel is the origin.
+w = 100mm
+h = 45mm
+d = 15mm
+t = 0.40mm
+r = 0.30mm
+gap = 0.10mm
+adhesive = 0.05mm
+glue = 8mm
+flap = 10mm
+tongue = 10mm
+inset = 1mm
+
+// Allow for stacked layers here. develop computes the bend allowance.
+loose = t + gap
+backH = h - (t + adhesive)
+coverD = d - loose
+deckW = w - 2 * loose
+wingFront = 1mm
+wingBack = 1mm + loose
+wingD = d - wingFront - wingBack
+glueY = -d - backH - glue
+
+faces = [
+  g.rect(0mm, 0mm, w, h),                                 // 0 Front
+  g.rect(loose, -d, deckW, d),                            // 1 Bottom
+  g.rect(0mm, -d - backH, w, backH),                       // 2 Back
+  g.rect(2mm, glueY, w - 4mm, glue),                       // 3 Glue tab
+  g.rect(loose, h, deckW, d),                             // 4 Top
+  g.rect(-coverD, 0mm, coverD, h),                         // 5 Left end flap
+  g.rect(w, 0mm, coverD, h),                               // 6 Right end flap
+  g.rect(-coverD - tongue, inset, tongue, h - 2 * inset),  // 7 Left tuck tab
+  g.rect(w + coverD, inset, tongue, h - 2 * inset),        // 8 Right tuck tab
+  g.rect(loose - flap, -d + wingBack, flap, wingD),        // 9 Lower left dust flap
+  g.rect(w - loose, -d + wingBack, flap, wingD),           // 10 Lower right dust flap
+  g.rect(loose - flap, h + wingFront, flap, wingD),        // 11 Upper left dust flap
+  g.rect(w - loose, h + wingFront, flap, wingD),           // 12 Upper right dust flap
+]
+joints = [
+  crease(0, 1), crease(1, 2), crease(2, 3), crease(0, 4),
+  crease(0, 5), crease(0, 6), crease(5, 7), crease(6, 8),
+  crease(1, 9), crease(1, 10), crease(4, 11), crease(4, 12),
+]
+blank = form.develop(faces, joints, thickness = t, radius = r, corners = "relief")
+
+// The background spans the bends. Artwork and finishing marks follow their panels.
+pine = color.ink("Pine Green", color.rgb("#155444"))
+solid = color.tint([(pine, 1.0)])
+spot = g.circle(loose - flap / 2, h + wingFront + wingD / 2, 2mm)
+print = [
+  draw.fill(blank.region, color.rgb("#F8F3DF")),
+  form.place(blank, 11, draw.fill([spot], solid)),
+]
+tear = draw.path(form.point(blank, 2, (w - 10mm, -d - 5mm)), [
+  draw.line(form.point(blank, 2, (w - 18mm, -d - 5mm))),
+  draw.cubic(form.point(blank, 2, (w - 24mm, -d - 5mm)),
+               form.point(blank, 2, (w - 24mm, -d - 17mm)),
+               form.point(blank, 2, (w - 18mm, -d - 17mm))),
+])
+
+// The glue mask and the contact check share one flat region.
+anchor = form.point(blank, 3, (4mm, glueY + 1mm))
+zone = g.rect(anchor[0], anchor[1], w - 8mm, glue - 3mm)
+body = part(blank,
+  front = print,
+  marks = [
+    tool.trace("perforate", [tear]),
+    finish.cover("glue", finish.solid(zone)),
+  ],
+  checks = [
+    fit.gap(7, 2, gap), fit.gap(8, 2, gap),
+    fit.gap(9, 5, gap), fit.gap(11, 5, gap),
+    fit.gap(10, 6, gap), fit.gap(12, 6, gap),
+    fit.bond(3, 4, zone, adhesive),
+  ])
+
+// The reverse of the seal bridges the back panel and right flap.
+// Reference planes are separated by the adhesive and half of each material thickness.
+tapeT = 0.08mm
+tapeGlue = 0.04mm
+offset = (t + tapeT) / 2 + tapeGlue
+reach = 8mm
+wrap = 6mm
+band = 10mm
+center = 23mm
+strips = [g.rect(0mm, 0mm, reach, band), g.rect(reach, 0mm, wrap, band)]
+seal = form.develop(strips, [paper.join(0, 1, 90deg)],
+  thickness = tapeT, radius = 0.08mm)
+tape = part(seal,
+  front = [draw.fill(seal.region, solid)],
+  checks = [
+    fit.contact(0, "body", 2, tapeGlue),
+    fit.contact(1, "body", 6, tapeGlue),
+  ])
+placement = ((w + offset - reach, center + band / 2, -d - offset),
+                 (1.0, 0.0, 0.0), (0.0, -1.0, 0.0))
+
+emit [instance("body", body), instance("tape", tape, pose = placement)]

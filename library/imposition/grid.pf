@@ -1,0 +1,18 @@
+from std.layout import align
+
+cell(items: [Graphic]): Size =
+  require len(items) > 0, "An empty grid has no cell size"
+  fold s = items[0].size for g in items
+    size(max(s.w, g.width), max(s.h, g.height))
+
+// Start at the top left. A short final row leaves its last cells empty.
+place(items: [Graphic], cols: Int, gap: Size): Graphic =
+  require cols > 0, "Column count must be positive"
+  s = cell(items)
+  rows = (len(items) + cols - 1) / cols
+  dx = s.w + gap.w
+  dy = s.h + gap.h
+  layers = for i in range(len(items))
+    p = point((i % cols) * dx, (rows - 1 - i / cols) * dy)
+    clip(rect(p, s), align.center(items[i], p, s))
+  frame(size(cols * dx - gap.w, rows * dy - gap.h), layers)

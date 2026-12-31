@@ -1,0 +1,7 @@
+/target/
+/build/
+/out/
+/scripts/__pycache__/
+
+.prtm/
+/review/

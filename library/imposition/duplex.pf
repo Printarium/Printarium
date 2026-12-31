@@ -1,0 +1,26 @@
+from std.layout import align
+from std.imposition import grid
+
+// Turn the sheet about its vertical axis. Keep text on each back upright.
+turn(pages: [Graphic], cols: Int): [Graphic] =
+  require cols > 0 and len(pages) > 0, "Expected pages and a positive column count"
+  extra = (cols - len(pages) % cols) % cols
+  full = pages + repeat(frame(pages[0].size, []), extra)
+  rows = for row in range(len(full) / cols)
+    start = row * cols
+    reverse(full[start..start + cols])
+  concat(rows)
+
+pair(pages: [Graphic]): [Part] =
+  for n in range((len(pages) + 1) / 2)
+    i = 2 * n
+    front = pages[i]
+    if i + 1 == len(pages)
+      part(flat(front.size), front = [front.layer])
+    else
+      back = pages[i + 1]
+      s = grid.cell([front, back])
+      part(flat(s)
+        front = [align.center(front, point(0mm, 0mm), s)]
+        reverse = [align.center(back, point(0mm, 0mm), s)]
+      )

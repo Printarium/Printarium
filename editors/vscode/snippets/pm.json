@@ -1,0 +1,49 @@
+{
+  "Entry": {
+    "prefix": "pmentry",
+    "description": "Register an entry with a stable key",
+    "body": "entry ${1:Card} \"${2:card.pf}\"$0"
+  },
+  "Entry with input": {
+    "prefix": "pminput",
+    "description": "Register an entry and override a PF input",
+    "body": [
+      "entry ${1:Card} \"${2:card.pf}\"",
+      "  ${3:count} = ${4:4}$0"
+    ]
+  },
+  "PDF export": {
+    "prefix": "pmexport",
+    "description": "Export a named PF group as artwork",
+    "body": [
+      "export ${1:cards} from ${2:Card}.${3:card}",
+      "  take ${4:art}",
+      "  format pdf",
+      "  files ${5|group,item|}$0"
+    ]
+  },
+  "Mark mapping": {
+    "prefix": "pmmap",
+    "description": "Name a PDF layer for one selected mark",
+    "body": "map ${1:crease} layer \"${2:Creases}\"$0"
+  },
+  "ICC profile": {
+    "prefix": "pmprofile",
+    "description": "Register a local ICC profile",
+    "body": "profile ${1:press} \"${2:paper.icc}\"$0"
+  },
+  "PDF/X-4": {
+    "prefix": "pmx4",
+    "description": "Use a named PM profile for this export",
+    "body": "format x4 ${1:press}$0"
+  },
+  "Typst document": {
+    "prefix": "pmtypst",
+    "description": "Declare local Typst dependencies",
+    "body": [
+      "typst \"${1:book.typ}\"",
+      "  inputs [\"${2:main.typ}\"]",
+      "  fonts [\"${3:body.otf}\"]$0"
+    ]
+  }
+}

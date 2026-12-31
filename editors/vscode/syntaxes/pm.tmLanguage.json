@@ -1,0 +1,36 @@
+{
+  "name": "Printarium Marks",
+  "scopeName": "source.printarium-marks",
+  "patterns": [
+    { "name": "variable.parameter.pm", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*=)" },
+    {
+      "match": "^(export)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "keyword.control.pm" },
+        "2": { "name": "entity.name.label.pm" }
+      }
+    },
+    {
+      "match": "(^(?:entry|profile)|\\bfrom)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "keyword.control.pm" },
+        "2": { "name": "entity.name.namespace.pm" }
+      }
+    },
+    {
+      "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "punctuation.accessor.pm" },
+        "2": { "name": "entity.name.tag.pm" }
+      }
+    },
+    { "include": "source.pf#literals" },
+    { "name": "keyword.control.pm", "match": "\\b(?:entry|typst|profile|export|from)\\b(?!-)" },
+    { "name": "variable.other.property.pm", "match": "\\b(?:inputs|fonts|part|take|format|files|map|bleed|margin|layer|spot|process|colorant)\\b(?!-)" },
+    { "name": "constant.language.pm", "match": "\\b(?:pdf|x4|mask-pdf|glb|all|art|marks|paths|masks|frames|group|item)\\b(?!-)" },
+    { "name": "variable.other.pm", "match": "[A-Za-z_][A-Za-z0-9_-]*" },
+    { "name": "keyword.operator.pm", "match": "=|-(?=[0-9])" },
+    { "name": "punctuation.accessor.pm", "match": "\\." },
+    { "name": "punctuation.section.pm", "match": "[\\[\\],]" }
+  ]
+}

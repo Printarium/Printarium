@@ -1,0 +1,12 @@
+// Count the blank reverse of an odd final leaf.
+spine(pages: Int, thickness: Length): Length =
+  ((pages + 1) / 2) * thickness
+
+// Viewed from the outside. Supply a measured spine or a calculated width.
+cover(panel: Size, width: Length): Blank =
+  w = panel[0]
+  form.fold([
+    paper.rect((0mm, 0mm), panel),
+    paper.rect((w, 0mm), (width, panel[1])),
+    paper.rect((w + width, 0mm), panel),
+  ], [paper.join(0, 1, 90deg, "crease"), paper.join(1, 2, 90deg, "crease")])

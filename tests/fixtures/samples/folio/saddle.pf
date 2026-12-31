@@ -1,0 +1,29 @@
+pad[A](xs: [A], n: Int, fallback: A): [A] =
+  require n > 0, "Invalid signature size"
+  count = (n - len(xs) % n) % n
+  xs + repeat(fallback, count)
+
+panel(g: Graphic, left: Length, shift: Length): Layer =
+  window = rect(point(left, 0mm), g.size)
+  clip(window, at(g.layer, point(left + shift, 0mm)))
+
+pair(l: Graphic, r: Graphic, shift: Length): [Layer] =
+  [panel(l, 0mm, shift), panel(r, l.width, -shift)]
+
+bind(pages: [Graphic], creep: Length): [Part] =
+  require len(pages) > 0, "Empty document"
+  s = pages[0].size
+  sameSize = for p in pages
+    p.size == s
+  require all(sameSize), "Mixed trims"
+  xs = pad(pages, 4, frame(s, []))
+  last = len(xs) - 1
+  sheet = flat(size(2 * s.w, s.h))
+  for i in range(len(xs) / 4)
+    j = 2 * i
+    k = last - j
+    part(
+      sheet
+      front = pair(xs[k], xs[j], i * creep)
+      reverse = pair(xs[j + 1], xs[k - 1], i * creep)
+    )

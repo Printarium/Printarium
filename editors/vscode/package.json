@@ -1,0 +1,239 @@
+{
+  "name": "printarium",
+  "displayName": "Printarium",
+  "publisher": "printarium",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Printarium/Printarium.git",
+    "directory": "editors/vscode"
+  },
+  "license": "MIT",
+  "description": "PF and PM language support, planning and local builds for Printarium.",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "PF",
+    "PM",
+    "Printarium",
+    "printing",
+    "packaging"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:Printarium.pm"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "PF and PM highlighting and snippets work in Restricted Mode."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "pf",
+        "aliases": [
+          "PF (Printarium)",
+          "PF"
+        ],
+        "extensions": [
+          ".pf"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./dist/prtm.svg",
+          "dark": "./dist/prtm-dark.svg"
+        }
+      },
+      {
+        "id": "pm",
+        "aliases": [
+          "PM (Printarium Marks)",
+          "PM"
+        ],
+        "extensions": [
+          ".pm"
+        ],
+        "configuration": "./pm-configuration.json",
+        "icon": {
+          "light": "./dist/prtm.svg",
+          "dark": "./dist/prtm-dark.svg"
+        },
+        "filenames": [
+          "Printarium.pm"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pf",
+        "scopeName": "source.pf",
+        "path": "./syntaxes/pf.tmLanguage.json"
+      },
+      {
+        "language": "pm",
+        "scopeName": "source.printarium-marks",
+        "path": "./syntaxes/pm.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "pf",
+        "path": "./snippets/pf.json"
+      },
+      {
+        "language": "pm",
+        "path": "./snippets/pm.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "printarium.check",
+        "category": "Printarium",
+        "title": "Check",
+        "icon": "$(check)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.plan",
+        "category": "Printarium",
+        "title": "Plan",
+        "icon": "$(list-tree)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.build",
+        "category": "Printarium",
+        "title": "Build",
+        "icon": "$(play)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.buildWithRecord",
+        "category": "Printarium",
+        "title": "Build with Record",
+        "icon": "$(play)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.selectEntry",
+        "category": "Printarium",
+        "title": "Select Entry",
+        "icon": "$(files)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.selectExport",
+        "category": "Printarium",
+        "title": "Select Export",
+        "icon": "$(export)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.selectView",
+        "category": "Printarium",
+        "title": "Select View",
+        "icon": "$(target)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.openOutput",
+        "category": "Printarium",
+        "title": "Open Output Folder",
+        "icon": "$(folder-opened)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "printarium.restartLanguageServer",
+        "category": "Printarium",
+        "title": "Restart Language Server",
+        "icon": "$(refresh)",
+        "enablement": "isWorkspaceTrusted"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "printarium.build",
+          "when": "editorLangId =~ /^(pf|pm)$/ && isWorkspaceTrusted",
+          "group": "navigation@5"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Printarium",
+      "properties": {
+        "printarium.executablePath": {
+          "type": "string",
+          "default": "prtm",
+          "scope": "machine",
+          "description": "Absolute path to the prtm executable, or prtm to use PATH."
+        },
+        "printarium.softproofProfile": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "PM profile key for the softproof view. Leave empty to choose at build time."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[pf]": {
+        "editor.semanticHighlighting.enabled": true,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.detectIndentation": false
+      },
+      "[pm]": {
+        "editor.semanticHighlighting.enabled": true,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.detectIndentation": false
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node bundle.cjs",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --out ../../build/printarium.vsix",
+    "test": "npm run check && node --test test/grammar.test.cjs",
+    "test:installed": "node test/runner.cjs ../../build/printarium.vsix"
+  },
+  "files": [
+    "icon.png",
+    "dist/**",
+    "syntaxes/**",
+    "snippets/**",
+    "language-configuration.json",
+    "pm-configuration.json",
+    "README.md",
+    "LICENSE.txt"
+  ],
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.27.0",
+    "typescript": "~5.9.3",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  }
+}

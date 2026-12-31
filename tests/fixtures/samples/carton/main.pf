@@ -1,0 +1,61 @@
+import structure as box
+
+input w: Length = 100mm
+input h: Length = 45mm
+input d: Length = 15mm
+input t: Length = 0.40mm
+
+gap = 0.10mm
+adhesive = 0.05mm
+pine = spot("Pine Green", "#155444")
+shell = box.shell(w, h, d, t, gap, adhesive)
+b = shell.blank
+tear = box.perforation(face(b, "back"), w, d)
+body = part(
+  b
+  front = [
+    fill(b.region, rgb("#F8F3DF"))
+    on(face(b, "earL"), fill(disk(shell.corner, 2mm), pine))
+  ]
+  marks = [
+    trace("perforate", [tear])
+    mask("glue", shell.glue)
+  ]
+  checks = [
+    clearance(face(b, "tuckL"), face(b, "back"), gap)
+    clearance(face(b, "tuckR"), face(b, "back"), gap)
+    clearance(face(b, "footL"), face(b, "left"), gap)
+    clearance(face(b, "earL"), face(b, "left"), gap)
+    clearance(face(b, "footR"), face(b, "right"), gap)
+    clearance(face(b, "earR"), face(b, "right"), gap)
+    bond(face(b, "tab"), face(b, "top"), shell.glue, adhesive)
+  ]
+)
+carton = instance("body", body)
+
+film = 0.08mm
+tapeGlue = 0.04mm
+reach = 8mm
+wrap = 6mm
+band = 10mm
+offset = (t + film) / 2 + tapeGlue
+strips = [
+  panel("start", 0mm, 0mm, reach, band)
+  panel("end", reach, 0mm, wrap, band)
+]
+s = develop(strips, [hinge("start", "end", 90deg)], thickness = film, radius = 0.08mm)
+tape = part(
+  s
+  front = [fill(s.region, pine)]
+  checks = [
+    contact(face(s, "start"), carton, "back", tapeGlue)
+    contact(face(s, "end"), carton, "right", tapeGlue)
+  ]
+)
+pose = pose3(
+  point3(w + offset - reach, 23mm + band / 2, -d - offset)
+  axis(1.0, 0.0, 0.0)
+  axis(0.0, -1.0, 0.0)
+)
+
+emit kit = [carton, instance("tape", tape, pose)]

@@ -1,0 +1,42 @@
+import geometry as g
+
+// Each cell is 20 × 20 mm. Specify all four process plates, including zero tints.
+cmyk(c: Real, m: Real, y: Real, k: Real): Color =
+  color.tint([
+    (color.ink("Cyan"), c), (color.ink("Magenta"), m),
+    (color.ink("Yellow"), y), (color.ink("Black"), k),
+  ])
+
+card = g.rect(0mm, 0mm, 100mm, 40mm)
+cyan = color.ink("Cyan")
+black = color.ink("Black")
+green = color.ink("Pine Green", color.rgb("#155444"))
+white = color.ink("Opaque White", color.lab(100.0,0.0,0.0))
+k = color.tint([(black, 1.0)])
+
+// Top row from left = base, black overprint, clear cyan and add black,
+// knockout black, then a 60% spot overprint.
+upper = [
+  draw.fill(g.rect(0mm, 20mm, 100mm, 20mm), cmyk(0.8, 0.3, 0.0, 0.0)),
+  draw.fill(g.rect(20mm, 20mm, 20mm, 20mm), k, overprint = true),
+  draw.fill(g.rect(40mm, 20mm, 20mm, 20mm),
+    color.tint([(cyan, 0.0), (black, 1.0)]), overprint = true),
+  draw.fill(g.rect(60mm, 20mm, 20mm, 20mm), k),
+  draw.fill(g.rect(80mm, 20mm, 20mm, 20mm),
+    color.tint([(green, 0.6)]), overprint = true),
+]
+
+// Bottom row = tint, group opacity, white ink, bare stock and an appearance color.
+solid = draw.fill(g.rect(20mm, 0mm, 20mm, 20mm), color.tint([(green, 1.0)]))
+last = g.rect(80mm, 0mm, 20mm, 20mm)
+lower = [
+  draw.fill(g.rect(0mm, 0mm, 100mm, 20mm), color.tint([(green, 0.8)])),
+  draw.fill(g.rect(0mm, 0mm, 20mm, 20mm), color.tint([(green, 0.5)])),
+  draw.group([solid, solid], opacity = 0.5),
+  draw.fill(g.rect(40mm, 0mm, 20mm, 20mm), color.tint([(white, 1.0)])),
+  draw.fill(g.rect(60mm, 0mm, 20mm, 20mm), color.tint([])),
+  draw.fill(last, color.lab(42.0, -32.0, 18.0)),
+]
+
+// Varnish covers the last cell independently of its printed color.
+emit [part(form.fold([card]), front = upper + lower, marks = [finish.varnish(last)])]

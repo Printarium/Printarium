@@ -1,0 +1,36 @@
+// Six two-ink labels. Turn the sheet over the vertical edge to match the dots.
+from std.imposition import grid, duplex
+
+input cols: Int = 2
+
+label(n: Int, back: Bool, sun: Ink, sky: Ink): Graphic =
+  s = size(64mm, 36mm)
+  blue = color.tint([(sky, 1.0)])
+  dots = for i in range(n)
+    fill(disk(point(6mm + i * 4mm, 5mm), 1mm), blue)
+  if back
+    flip = (-1.0, 0.0, 0.0, 1.0, s.w, 0mm)
+    rules = for i in range(3)
+      fill(rect(point(6mm, 12mm + i * 7mm), size(52mm, 0.2mm)), color.tint([(sky, 0.4)]))
+    frame(s, [draw.transform(draw.group(dots), flip)] + rules)
+  else
+    shift = 1mm * n
+    bars = for i in range(7)
+      fill(rect(point(17mm - shift, 9mm + 1.6mm * i), size(36mm, 0.8mm)), blue)
+    frame(s, [
+      fill(rect(point(0mm, 0mm), s), color.tint([(sky, 0.08)]))
+      fill(disk(point(25mm + shift, 19mm), 11mm), color.tint([(sun, 1.0)]))
+    ] + bars + [draw.group(dots)])
+
+sun = color.ink("Solar Orange", rgb("#EB481B"))
+sky = color.ink("Orbit Blue", rgb("#1936CD"))
+count = 6
+fronts = for i in range(count)
+  label(i + 1, false, sun, sky)
+backs = for i in range(count)
+  label(i + 1, true, sun, sky)
+gap = size(4mm, 4mm)
+emit labels = duplex.pair([
+  grid.place(fronts, cols, gap)
+  grid.place(duplex.turn(backs, cols), cols, gap)
+])

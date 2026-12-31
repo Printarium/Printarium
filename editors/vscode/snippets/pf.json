@@ -1,0 +1,118 @@
+{
+  "Flat part": {
+    "prefix": "pfpart",
+    "description": "Create a rectangular part (90 × 55 mm by default)",
+    "body": [
+      "stock = flat(size(${1:90mm}, ${2:55mm}))",
+      "dot = fill(disk(point(15mm, 15mm), 5mm), color.black())",
+      "emit ${3:card} = [part(stock, front = [dot])]$0"
+    ]
+  },
+  "PF module": {
+    "prefix": "pfmodule",
+    "description": "Create a module that exports a dimension function",
+    "body": "${1:width}(): ${2:Length} = ${3:30mm}$0"
+  },
+  "Import module": {
+    "prefix": "pfimport",
+    "description": "Import a local or bundled PF module under an alias",
+    "body": "import ${1:std.layout.align} as ${2:a}$0"
+  },
+  "Import names": {
+    "prefix": "pffrom",
+    "description": "Import selected names from a PF module or folder",
+    "body": "from ${1:std.layout.align} import ${2:fit}$0"
+  },
+  "Output group": {
+    "prefix": "pfemit",
+    "description": "Emit a named group of graphics or parts",
+    "body": "emit ${1:cards} = ${2:[part(flat(size(90mm, 55mm)))]}$0"
+  },
+  "PF function": {
+    "prefix": "pffn",
+    "description": "Define a function with a typed parameter and return value",
+    "body": [
+      "${1:double}(${2:x}: ${3:Length}): ${4:Length} =",
+      "  ${5:2 * $2}$0"
+    ]
+  },
+  "Crease": {
+    "prefix": "pfjoin",
+    "description": "Join two named panels with a crease",
+    "body": "crease(\"${1:left}\", \"${2:right}\", ${3:90deg})$0"
+  },
+  "Entry input": {
+    "prefix": "pfinput",
+    "description": "Declare an input with a default value",
+    "body": "input ${1:count}: ${2:Int} = ${3:4}$0"
+  },
+  "Array loop": {
+    "prefix": "pffor",
+    "description": "Build an array over a half-open range",
+    "body": [
+      "for ${1:i} in range(${2:4})",
+      "  ${3:$1 * 2mm}$0"
+    ]
+  },
+  "Page group": {
+    "prefix": "pfpages",
+    "body": "emit ${1:body} = art.pages(\"${2:book.typ}\")$0",
+    "description": "Emit all pages in reading order"
+  },
+  "Graphic frame": {
+    "prefix": "pfframe",
+    "body": "frame(size(${1:148mm}, ${2:210mm}), [${3}])$0",
+    "description": "Clip layers to a page or leave it blank"
+  },
+  "Saddle stitch": {
+    "prefix": "pfsaddle",
+    "body": [
+      "from std.binding import saddle",
+      "",
+      "emit ${1:sheets} = saddle.impose(art.pages(\"${2:book.typ}\"))$0"
+    ],
+    "description": "Impose a booklet on duplex sheets"
+  },
+  "Fold": {
+    "prefix": "pffold",
+    "description": "Accumulate a value over an array",
+    "body": [
+      "fold ${1:total} = ${2:0mm} for ${3:w} in ${4:widths}",
+      "  ${5:$1 + $3}$0"
+    ]
+  },
+  "Require": {
+    "prefix": "pfrequire",
+    "description": "Check a condition before using a value",
+    "body": "require ${1:width > 0mm}, \"${2:Width must be positive}\"$0"
+  },
+  "Record": {
+    "prefix": "pfrecord",
+    "description": "Declare a named record",
+    "body": "type ${1:Label}(${2:caption}: ${3:Text}, ${4:box}: ${5:Size})$0"
+  },
+  "Choice type": {
+    "prefix": "pfchoice",
+    "description": "Declare a choice with empty and data-carrying variants",
+    "body": "type ${1:Maybe}[${2:T}] = ${3:none} | ${4:some}($2)$0"
+  },
+  "Conditional": {
+    "prefix": "pfif",
+    "description": "Choose between two values of the same type",
+    "body": [
+      "if ${1:enabled}",
+      "  ${2:1mm}",
+      "else",
+      "  ${3:0mm}$0"
+    ]
+  },
+  "Match": {
+    "prefix": "pfmatch",
+    "description": "Handle all cases of a choice",
+    "body": [
+      "match ${1:item}",
+      "  ${2:some}(v) => ${3:v}",
+      "  ${4:none} => ${5:fallback}$0"
+    ]
+  }
+}
